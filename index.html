@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173d32"><title>DIETKU — Teman Diet Sehatmu</title>
+<style>
+:root{--green:#173d32;--green2:#287653;--mint:#e6f3e9;--bg:#f5f8f5;--ink:#20352c;--muted:#718078;--line:#e2eae4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--green);color:white;padding:22px max(18px,calc((100% - 900px)/2)) 26px}
+.brand{font-weight:800;letter-spacing:1px;font-size:23px}.tag{color:#cce2d4;font-size:13px}
+h1{font-size:clamp(25px,5vw,36px);line-height:1.15;margin:25px 0 8px}header p{color:#d6e7dc;margin:0;max-width:550px}
+main{max-width:900px;margin:auto;padding:18px 16px 40px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+nav button,.btn{border:0;border-radius:12px;padding:12px 8px;font-weight:650;cursor:pointer;background:#e7eee9;color:var(--green)}
+nav button.active,.btn.primary{background:var(--green2);color:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:13px;box-shadow:0 3px 12px #173d3208}
+h2{font-size:21px;margin:0 0 12px}h3{font-size:17px;margin:0 0 4px}
+.muted,small{color:var(--muted)}.big{font-size:30px;font-weight:800;color:var(--green2)}
+label{display:block;font-weight:650;margin:12px 0 5px}input,select{width:100%;padding:12px;border:1px solid #d5e0d8;border-radius:10px;font:inherit;background:white;color:var(--ink)}
+.btn{margin-top:12px;padding:12px 16px}.btn:disabled{opacity:.4;cursor:not-allowed}
+.bar{height:10px;background:#e8eee9;border-radius:99px;overflow:hidden;margin:10px 0}.bar span{display:block;height:100%;background:#329765;border-radius:99px}
+.food{display:flex;gap:12px;align-items:center}.emoji{font-size:35px;background:#f0f5f0;border-radius:13px;padding:10px}
+.pill{display:inline-block;background:var(--mint);color:#286344;border-radius:99px;padding:3px 9px;font-size:12px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tabs button{border:1px solid var(--line);background:white;border-radius:99px;padding:8px 12px;color:var(--ink)}
+.tabs button.active{background:var(--green);color:white}
+.water{font-size:42px;text-align:center;margin:5px}
+footer{text-align:center;color:var(--muted);padding:22px;font-size:13px}
+.welcome{background:linear-gradient(135deg,#e6f3e9,#f7fbf7);border:1px solid #cfe4d4;border-radius:18px;padding:18px;margin:0 0 16px;text-align:center}.welcome h2{color:var(--green);margin:0 0 6px}.welcome p{margin:5px 0}.welcome .creator{font-weight:800;color:var(--green2)}
+[hidden]{display:none!important}
+@media(max-width:520px){nav button{font-size:12px;padding:11px 3px}.grid{gap:8px}.card{padding:14px}.big{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="brand">🥑 DIETKU</div><div class="tag">YOUR HEALTHY JOURNEY</div><h1>Mulai hidup sehat hari ini!</h1><p>Atur pola makan, pantau berat badan, dan capai target sehatmu dengan langkah kecil yang konsisten.</p></header>
+<main>
+<nav aria-label="Navigasi"><button class="active" data-tab="home">⌂ Beranda</button><button data-tab="bmi">⚖ BMI</button><button data-tab="menu">🥗 Menu</button><button data-tab="water">💧 Air</button></nav>
+<div class="welcome" role="region" aria-label="Sambutan"><h2>🌿 Selamat Datang!</h2><p>Selamat datang di website DIETKU.</p><p>Website ini dibuat oleh</p><p class="creator">Quraish Sihab Kurniawan</p><p><strong>Kelas 8 B</strong></p><p class="muted">Mulai hidup sehat, capai tujuanmu, dan jadilah versi terbaik dirimu! 💚</p></div>
+<section id="home">
+ <div class="grid">
+  <div class="card"><div class="muted">Jenis kelamin</div><div class="big" id="homeSex">—</div></div>
+  <div class="card"><div class="muted">Usia</div><div class="big" id="homeAge">—</div></div>
+  <div class="card"><div class="muted">Berat sekarang</div><div class="big" id="homeWeight">— kg</div></div>
+  <div class="card"><div class="muted">Target berat</div><div class="big" id="homeTarget">— kg</div></div>
+ </div>
+ <div class="card"><h2>Perjalanan targetmu</h2><div id="progressText" class="muted">Masukkan data di menu BMI.</div><div class="bar"><span id="progress" style="width:0"></span></div><button class="btn primary" data-go="bmi">Atur data berat badan</button></div>
+ <div class="grid">
+  <div class="card"><div class="muted">Indeks BMI</div><div class="big" id="homeBMI">—</div><div id="homeCategory" class="muted">Belum dihitung</div></div>
+  <div class="card"><div class="muted">Air diminum</div><div class="big" id="homeWater">0 gelas</div><div class="muted">Catatan hari ini</div></div>
+ </div>
+ <div class="card"><h2>🌱 Tips sehat</h2><ul><li>Perbanyak sayuran, buah, dan protein.</li><li>Pilih aktivitas fisik yang kamu sukai.</li><li>Tidur cukup dan makan secara teratur.</li><li>Fokus pada kebiasaan sehat, bukan hasil instan.</li></ul></div>
+</section>
+<section id="bmi" hidden>
+ <div class="card"><h2>Kalkulator BMI</h2><p class="muted">Masukkan tinggi dan berat badanmu.</p>
+ <label for="sex">Jenis kelamin</label><select id="sex"><option value="">Pilih jenis kelamin</option><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select>
+ <label for="age">Usia (tahun)</label><input id="age" type="number" min="2" max="120" inputmode="numeric" placeholder="Contoh: 25">
+ <label for="height">Tinggi badan (cm)</label><input id="height" type="number" min="50" max="250" inputmode="decimal" placeholder="Contoh: 165">
+ <label for="weight">Berat badan (kg)</label><input id="weight" type="number" min="10" max="500" inputmode="decimal" placeholder="Contoh: 70">
+ <label for="target">Target berat badan (kg)</label><input id="target" type="number" min="10" max="500" inputmode="decimal" placeholder="Contoh: 60">
+ <button class="btn primary" id="saveBody">Simpan & hitung BMI</button></div>
+ <div class="card"><div class="muted">Hasil BMI</div><div class="big" id="bmiResult">—</div><h3 id="bmiCategory">Masukkan datamu</h3><p class="muted" id="bmiAdvice">BMI adalah alat skrining sederhana, bukan diagnosis medis.</p></div>
+</section>
+<section id="menu" hidden>
+ <div class="card"><h2>Menu makanan seimbang</h2><p class="muted">Contoh ide menu; sesuaikan porsi dengan kebutuhan dan rasa lapar.</p>
+ <div class="tabs" id="filters"><button class="active" data-filter="Semua">Semua</button><button data-filter="Sarapan">Sarapan</button><button data-filter="Makan siang">Makan siang</button><button data-filter="Camilan">Camilan</button><button data-filter="Makan malam">Makan malam</button></div><div id="foods"></div></div>
+</section>
+<section id="water" hidden>
+ <div class="card"><h2>Pelacak minum air</h2><p class="muted">Catat gelas airmu hari ini. Ukuran gelas dapat berbeda-beda.</p><div class="water">💧</div><div class="big" style="text-align:center" id="waterCount">0 gelas</div><div class="bar"><span id="waterBar" style="width:0"></span></div><p class="muted" style="text-align:center" id="waterPct">Target 8 gelas</p><div class="grid"><button class="btn" id="minusWater">− Kurangi</button><button class="btn primary" id="plusWater">+ Tambah 1 gelas</button></div><label for="waterGoal">Target gelas per hari</label><input id="waterGoal" type="number" min="1" max="20" value="8"><button class="btn" id="saveGoal">Simpan target</button><button class="btn" id="resetWater">Reset catatan hari ini</button></div>
+</section>
+<footer>DIETKU · Small steps, healthier life.<br>Informasi umum, bukan pengganti saran tenaga kesehatan.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toLocaleDateString('en-CA');
+const defaults={sex:'',age:'',height:'',weight:'',target:'',water:0,goal:8,waterDate:today()};
+let data={...defaults};try{data={...data,...JSON.parse(localStorage.getItem('dietku-data')||'{}')}}catch{}
+if(data.waterDate!==today()){data.water=0;data.waterDate=today()}
+function persist(){localStorage.setItem('dietku-data',JSON.stringify(data));render()}
+function number(v){const n=Number(v);return Number.isFinite(n)?n:0}
+function bmi(){let h=number(data.height)/100,w=number(data.weight);return h>0&&w>0?w/(h*h):0}
+function category(n){return n<18.5?'Berat badan kurang':n<25?'Rentang normal':n<30?'Berat badan berlebih':'Obesitas'}
+function render(){
+ $('homeSex').textContent=data.sex||'—';$('homeWeight').textContent=(data.weight||'—')+' kg';$('homeTarget').textContent=(data.target||'—')+' kg';$('homeAge').textContent=data.age?data.age+' tahun':'—';
+ const n=bmi();$('homeBMI').textContent=n?n.toFixed(1):'—';$('homeCategory').textContent=n?category(n):'Belum dihitung';
+ $('homeWater').textContent=data.water+' gelas';
+ const w=number(data.weight),t=number(data.target);let p=w>t&&w>0?Math.min(100,Math.max(0,(w-t)/w*100)):w===t&&w>0?100:0;
+ $('progress').style.width=p+'%';$('progressText').textContent=w&&t?(w>t?`Selisih target ${ (w-t).toFixed(1)} kg · progres indikatif ${p.toFixed(0)}%`:'Target sama dengan atau di atas berat saat ini.'):'Masukkan data di menu BMI.';
+ $('bmiResult').textContent=n?n.toFixed(1):'—';$('bmiCategory').textContent=n?category(n):'Masukkan datamu';
+ $('bmiAdvice').textContent=n?(number(data.age)<18?'Untuk usia di bawah 18 tahun, BMI perlu dinilai memakai kurva BMI menurut usia dan jenis kelamin; kategori dewasa tidak berlaku.':'Kategori BMI dewasa umum. Interpretasi dapat berbeda menurut usia dan populasi.'):'BMI adalah alat skrining sederhana, bukan diagnosis medis.';
+ $('waterCount').textContent=data.water+' gelas';$('waterPct').textContent=`${Math.round(Math.min(100,data.water/data.goal*100))}% · Target ${data.goal} gelas`;
+ $('waterBar').style.width=Math.min(100,data.water/data.goal*100)+'%';
+ $('sex').value=data.sex||'';$('age').value=data.age;$('height').value=data.height;$('weight').value=data.weight;$('target').value=data.target;$('waterGoal').value=data.goal;
+}
+function show(tab){document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==tab);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+$('saveBody').onclick=()=>{const sex=$('sex').value,a=number($('age').value),h=number($('height').value),w=number($('weight').value),t=number($('target').value);if(!sex){alert('Pilih jenis kelamin terlebih dahulu.');return}if(a<2||a>120||h<50||h>250||w<10||w>500||t<10||t>500){alert('Isi tinggi, berat, dan target dengan angka yang valid.');return}data.sex=sex;data.age=a;data.height=h;data.weight=w;data.target=t;persist()};
+const foods=[
+ ['🥣','Oatmeal dan pisang','Sarapan','Perpaduan oat, pisang, dan susu atau yoghurt.'],
+ ['🍳','Telur rebus dan roti gandum','Sarapan','Protein dan serat untuk memulai hari.'],
+ ['🍗','Nasi merah dan ayam panggang','Makan siang','Tambahkan sayuran berwarna dan buah.'],
+ ['🐟','Ikan panggang dan sayuran','Makan siang','Sajikan dengan sumber karbohidrat sesuai kebutuhan.'],
+ ['🍓','Buah dan yoghurt tawar','Camilan','Pilih yoghurt tanpa tambahan gula bila tersedia.'],
+ ['🥗','Sup sayur, tahu, dan tempe','Makan malam','Lengkapi dengan porsi karbohidrat sesuai kebutuhan.']
+];
+function showFoods(filter='Semua'){$('foods').innerHTML='';foods.filter(f=>filter==='Semua'||f[2]===filter).forEach(f=>{const d=document.createElement('div');d.className='card food';d.innerHTML=`<div class="emoji">${f[0]}</div><div><h3>${f[1]}</h3><span class="pill">${f[2]}</span><p class="muted">${f[3]}</p></div>`;$('foods').append(d)})}
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));showFoods(b.dataset.filter)});
+$('plusWater').onclick=()=>{data.water++;persist()};$('minusWater').onclick=()=>{data.water=Math.max(0,data.water-1);persist()};
+$('saveGoal').onclick=()=>{let g=number($('waterGoal').value);if(g<1||g>20){alert('Target harus antara 1 dan 20 gelas.');return}data.goal=g;persist()};
+$('resetWater').onclick=()=>{if(confirm('Reset catatan minum air hari ini?')){data.water=0;persist()}};
+showFoods();render();
+</script>
+</body></html>
